@@ -1,0 +1,87 @@
+<mvc:View
+    controllerName="smarttable.controller.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:smartfilterbar="sap.ui.comp.smartfilterbar"
+    xmlns:table="sap.ui.table"
+    xmlns:smartTable="sap.ui.comp.smarttable">
+
+<Page id="_IDGenPage" title="Products">
+
+<content>
+
+<smartfilterbar:SmartFilterBar
+        id="products"
+        entitySet="Products"
+        enableBasicSearch="true"
+        persistencyKey="SmartFilterBarKey">
+
+    <smartfilterbar:controlConfiguration>
+        <smartfilterbar:ControlConfiguration id="_IDGenControlConfiguration"
+            key="ID"
+            label ="Product ID"
+            mandatory="mandatory"
+            visibleInAdvancedArea="true">
+        
+
+        </smartfilterbar:ControlConfiguration>
+        <smartfilterbar:ControlConfiguration id="_IDGenControlConfiguration1"
+            key="Name"
+            label ="Product Name"
+            visible="true"
+            visibleInAdvancedArea="true">
+
+</smartfilterbar:ControlConfiguration>
+    </smartfilterbar:controlConfiguration>
+
+</smartfilterbar:SmartFilterBar>
+
+<smartTable:SmartTable
+         id="smartTable"
+         entitySet="Products"
+         tableType="ResponsiveTable"
+         enableExport="true"
+         useVariantManagement="true" 
+         useTablePersonalisation="true" 
+         enableAutoBinding="true"
+         header="Products"
+         smartFilterId="products"
+         showRowCount="true"
+         editable="false"
+         persistencyKey="SmartTableKey"
+         beforeRebindTable=".onBeforeRebindTable">
+
+<Table id="_IDGenTable">
+
+<columns> 
+
+    <Column id="_IDGenColumn">
+        <Text id="_IDGenText1" text="Category" />
+        <customData>
+            <core:CustomData
+                key="p13nData"
+                value='{"columnKey":"Category","leadingProperty":"Category/Name"}' />
+        </customData> 
+    </Column>
+
+    
+
+</columns>
+
+<items>
+    <ColumnListItem id="_IDGenColumnListItem">
+        <cells>
+            <Text id="_IDGenText4" text="{Category/Name}" />
+            
+        </cells>
+    </ColumnListItem>
+</items>
+
+</Table>
+
+</smartTable:SmartTable>
+
+</content>
+</Page>
+</mvc:View>
